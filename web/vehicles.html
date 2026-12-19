@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RentRide - Vehicles</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%2313204a%22/%3E%3Cpath d=%22M6 20v-4l3-6h14l3 6v4z%22 fill=%22%23c9a14a%22/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <div class="page-head">
+      <div>
+        <h1>Vehicles</h1>
+        <p class="sub">Browse the fleet and check availability for your dates.</p>
+      </div>
+      <button class="btn btn-gold admin-only" id="addBtn">+ Add vehicle</button>
+    </div>
+
+    <div class="card" style="margin-bottom:20px">
+      <form id="filters" class="row">
+        <div class="field" style="max-width:170px">
+          <label for="fType">Type</label>
+          <select id="fType"><option value="">All types</option><option>Car</option><option>Bike</option><option>Van</option></select>
+        </div>
+        <div class="field" style="max-width:180px">
+          <label for="fFrom">From date</label>
+          <input id="fFrom" type="date">
+        </div>
+        <div class="field" style="max-width:180px">
+          <label for="fTo">To date</label>
+          <input id="fTo" type="date">
+        </div>
+        <div class="field" style="flex:0 0 auto;min-width:0;padding-bottom:9px">
+          <label class="check"><input id="fAvail" type="checkbox"> Available only</label>
+        </div>
+        <div class="field" style="flex:0 0 auto;min-width:0">
+          <button class="btn btn-primary" type="submit">Apply</button>
+          <button class="btn btn-light" type="button" id="clearBtn">Clear</button>
+        </div>
+      </form>
+      <div id="listMsg" class="msg" style="margin:0"></div>
+    </div>
+
+    <div class="grid" id="list"></div>
+  </main>
+
+  <!-- Add / edit vehicle (administrator) -->
+  <div class="modal" id="vehicleModal">
+    <div class="card">
+      <h2 id="formTitle">Add vehicle</h2>
+      <div id="formMsg" class="msg"></div>
+      <form id="vehicleForm">
+        <div class="row">
+          <div class="field">
+            <label for="vType">Type *</label>
+            <select id="vType" name="type" required><option>Car</option><option>Bike</option><option>Van</option></select>
+          </div>
+          <div class="field">
+            <label for="vSeats">Seats *</label>
+            <input id="vSeats" name="seats" type="number" min="1" max="50" step="1" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="vModel">Model *</label>
+          <input id="vModel" name="model" required maxlength="60" placeholder="e.g. Hyundai Creta">
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="vReg">Registration number *</label>
+            <input id="vReg" name="regNo" required maxlength="20" placeholder="e.g. RJ14AB1234">
+          </div>
+          <div class="field">
+            <label for="vRate">Daily rate (&#8377;) *</label>
+            <input id="vRate" name="dailyRate" type="number" step="any" required>
+          </div>
+        </div>
+        <div class="field">
+          <label class="check"><input id="vAvail" name="available" type="checkbox" checked> In service (can be booked)</label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-light" id="cancelForm">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save vehicle</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/vehicles.js"></script>
+</body>
+</html>

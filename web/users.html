@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RentRide - Users</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%2313204a%22/%3E%3Cpath d=%22M6 20v-4l3-6h14l3 6v4z%22 fill=%22%23c9a14a%22/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <div class="page-head">
+      <div>
+        <h1>Users</h1>
+        <p class="sub">Registered administrators and customers.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div id="listMsg" class="msg"></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Name</th><th>Phone</th><th>Email</th><th>Role</th><th></th></tr></thead>
+          <tbody id="userRows"><tr><td colspan="6" class="empty">Loading...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal" id="userModal">
+    <div class="card">
+      <h2>Edit user</h2>
+      <div id="formMsg" class="msg"></div>
+      <form id="userForm">
+        <div class="field">
+          <label for="uName">Full name *</label>
+          <input id="uName" name="name" required maxlength="50">
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="uPhone">Phone</label>
+            <input id="uPhone" name="phone" maxlength="10">
+          </div>
+          <div class="field">
+            <label for="uEmail">Email</label>
+            <input id="uEmail" name="email" type="email">
+          </div>
+        </div>
+        <div class="field">
+          <label for="uRole">Role</label>
+          <select id="uRole" name="role"><option value="customer">Customer</option><option value="admin">Administrator</option></select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-light" id="cancelForm">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/users.js"></script>
+</body>
+</html>

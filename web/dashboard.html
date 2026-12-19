@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RentRide - Dashboard</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%2313204a%22/%3E%3Cpath d=%22M6 20v-4l3-6h14l3 6v4z%22 fill=%22%23c9a14a%22/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <div class="page-head">
+      <div>
+        <h1 id="greeting">Dashboard</h1>
+        <p class="sub" id="todayLine"></p>
+      </div>
+      <div class="row">
+        <a class="btn btn-gold" href="trips.html#book">Book a trip</a>
+        <a class="btn btn-light admin-only" href="vehicles.html#add">Add vehicle</a>
+      </div>
+    </div>
+
+    <div class="stats" id="stats"></div>
+
+    <div class="card">
+      <h2 id="upTitle">Upcoming trips</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Trip</th><th>Vehicle</th><th class="admin-only">Customer</th><th>From</th><th>To</th><th class="num">Fare</th><th>Status</th></tr></thead>
+          <tbody id="upcoming"><tr><td colspan="7" class="empty">Loading...</td></tr></tbody>
+        </table>
+      </div>
+      <p style="margin:14px 0 0"><a href="trips.html">View all trips &rarr;</a></p>
+    </div>
+  </main>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    if (requireAuth()) loadDashboard();
+
+    async function loadDashboard() {
+      document.getElementById("greeting").textContent = "Hello, " + session.name;
+      document.getElementById("todayLine").textContent = new Date().toLocaleDateString("en-IN",
+        { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+      try {
+        const [vehicles, trips] = await Promise.all([api("/api/vehicles"), api("/api/trips")]);
+        const today = todayStr();
+        const upcoming = trips.filter(t => t.status !== "Cancelled" && t.startDate >= today)
+                              .sort((a, b) => a.startDate.localeCompare(b.startDate));
+        const ongoing = trips.filter(t => t.status === "Booked" && t.startDate <= today && t.endDate >= today);
+        const onTrip = new Set(ongoing.map(t => t.vehicleId));
+        const freeToday = vehicles.filter(v => v.available && !onTrip.has(v.id)).length;
+        const stats = [
+          ["Vehicles in fleet", vehicles.length],
+          ["Free today", freeToday],
+          ["Upcoming trips", upcoming.length],
+          [session.isAdmin ? "Total bookings" : "My bookings", trips.filter(t => t.status !== "Cancelled").length]
+        ];
+        if (session.isAdmin) {
+          const revenue = trips.filter(t => t.status !== "Cancelled").reduce((s, t) => s + t.fare, 0);
+          stats.push(["Booked revenue", money(revenue)]);
+        }
+        document.getElementById("stats").innerHTML = stats.map(([l, v]) =>
+          `<div class="stat"><div class="label">${l}</div><div class="value">${v}</div></div>`).join("");
+
+        const cols = session.isAdmin ? 7 : 6;
+        document.getElementById("upcoming").innerHTML = upcoming.length ? upcoming.slice(0, 6).map(t => `<tr>
+            <td>#${t.tripId}</td><td>${vehicleCell(t.vehicle)}</td>${session.isAdmin ? `<td>${esc(t.customer)}</td>` : ""}
+            <td class="nowrap">${fmtDate(t.startDate)}</td><td class="nowrap">${fmtDate(t.endDate)}</td>
+            <td class="num">${money(t.fare)}</td><td>${statusBadge(t)}</td></tr>`).join("")
+          : `<tr><td colspan="${cols}" class="empty">No upcoming trips. <a href="trips.html#book">Book one now</a>.</td></tr>`;
+      } catch (err) {
+        document.getElementById("upcoming").innerHTML = `<tr><td colspan="7" class="empty">${esc(err.message)}</td></tr>`;
+      }
+    }
+  </script>
+</body>
+</html>

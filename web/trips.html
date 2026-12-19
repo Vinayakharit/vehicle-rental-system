@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RentRide - Trips</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%2313204a%22/%3E%3Cpath d=%22M6 20v-4l3-6h14l3 6v4z%22 fill=%22%23c9a14a%22/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <div class="page-head">
+      <div>
+        <h1>Trips</h1>
+        <p class="sub" id="tripsSub">Book a vehicle and see your upcoming and past trips.</p>
+      </div>
+    </div>
+
+    <div class="card" id="book">
+      <h2>Book a trip</h2>
+      <div id="bookMsg" class="msg"></div>
+      <form id="bookForm" class="row">
+        <div class="field" style="flex:2;min-width:240px">
+          <label for="bVehicle">Vehicle *</label>
+          <select id="bVehicle" name="vehicleId" required></select>
+        </div>
+        <div class="field">
+          <label for="bStart">Start date *</label>
+          <input id="bStart" name="startDate" type="date" required>
+        </div>
+        <div class="field">
+          <label for="bEnd">End date *</label>
+          <input id="bEnd" name="endDate" type="date" required>
+        </div>
+        <div class="field" style="flex:1.4;min-width:220px">
+          <label>Estimated fare</label>
+          <div class="fare" style="margin:0">
+            <div id="fareDetail" style="font-size:13px">Choose a vehicle and dates</div>
+            <div class="amt" id="fareAmt">&#8377;0</div>
+          </div>
+        </div>
+        <div class="field" style="flex:0 0 auto;min-width:0">
+          <button class="btn btn-primary" type="submit" style="height:46px">Confirm booking</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="tabs">
+        <button class="tab active" data-status="upcoming">Upcoming</button>
+        <button class="tab" data-status="past">Past</button>
+        <button class="tab" data-status="all">All</button>
+      </div>
+      <div id="listMsg" class="msg"></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Trip</th><th>Vehicle</th><th class="admin-only">Customer</th><th>From</th><th>To</th><th class="num">Days</th><th class="num">Fare</th><th>Status</th><th></th></tr></thead>
+          <tbody id="tripRows"><tr><td colspan="9" class="empty">Loading...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/trips.js"></script>
+</body>
+</html>

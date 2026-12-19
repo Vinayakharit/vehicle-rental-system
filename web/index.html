@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RentRide - Login</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%2313204a%22/%3E%3Cpath d=%22M6 20v-4l3-6h14l3 6v4z%22 fill=%22%23c9a14a%22/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="auth-page">
+    <section class="auth-hero">
+      <div class="brand"><span class="brand-logo" style="display:inline-flex;width:30px;height:30px;color:var(--gold)"></span>RentRide</div>
+      <div>
+        <h1>Vehicle Rental Management System</h1>
+        <p>Manage your fleet, customers and bookings in one place.</p>
+        <ul>
+          <li>Cars, bikes and vans with daily rates</li>
+          <li>Instant availability check for your dates</li>
+          <li>Automatic fare calculation</li>
+          <li>Upcoming and past trips at a glance</li>
+        </ul>
+      </div>
+      <div class="foot">BCA Major Project &middot; JECRC University, Jaipur</div>
+    </section>
+
+    <section class="auth-form">
+      <div class="auth-box">
+        <div class="tabs">
+          <button class="tab active" data-tab="login">Log in</button>
+          <button class="tab" data-tab="register">Register</button>
+        </div>
+
+        <form id="loginForm" autocomplete="on">
+          <h2>Welcome back</h2>
+          <div id="loginMsg" class="msg"></div>
+          <div class="field">
+            <label for="username">User name</label>
+            <input id="username" name="username" required placeholder="Name, email or phone">
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" required>
+          </div>
+          <button class="btn btn-primary btn-block" type="submit">Log in</button>
+        </form>
+
+        <form id="registerForm" style="display:none" autocomplete="off">
+          <h2>Create a customer account</h2>
+          <div id="registerMsg" class="msg"></div>
+          <div class="field">
+            <label for="rname">Full name *</label>
+            <input id="rname" name="name" required maxlength="50">
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="rphone">Phone</label>
+              <input id="rphone" name="phone" maxlength="10" placeholder="10 digits">
+            </div>
+            <div class="field">
+              <label for="remail">Email</label>
+              <input id="remail" name="email" type="email">
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="rpass">Password *</label>
+              <input id="rpass" name="password" type="password" required>
+              <div class="hint">At least 6 characters</div>
+            </div>
+            <div class="field">
+              <label for="rconfirm">Confirm password *</label>
+              <input id="rconfirm" name="confirm" type="password" required>
+            </div>
+          </div>
+          <button class="btn btn-gold btn-block" type="submit">Create account</button>
+        </form>
+      </div>
+    </section>
+  </div>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script>initLoginPage();</script>
+</body>
+</html>
